@@ -47,10 +47,11 @@ if __name__ == '__main__':
         sh(f"git clone {docs_repo_url} {docs_repo_path}")
     cd(docs_repo_path)
     print(f"Moved to {os.getcwd()}")
-    try:
-        sh("git checkout gh-pages")
-    except:
-        while 1:
+try:
+    sh("git checkout gh-pages")
+except Exception as e:
+    print(e)
+    while 1:
             print("\nLooks like gh-pages branch does not exist!")
             print("Do you want to create a new one? (y/n)")
             choice = str(input()).lower()
@@ -78,11 +79,11 @@ if __name__ == '__main__':
             print("Building docs for a release")
         # build docs and copy to docs_repo
         cd(startdir)
-        # remove old html and doctree files
-        try:
-            sh("rm -rf _build/json _build/doctrees")
-        except:
-            pass
+            # remove old html and doctree files
+            try:
+                 sh("rm -rf _build/json _build/doctrees")
+            except Exception as e:
+                 print(e)
         # generate new doc and copy to docs_repo
         sh("make api")
         sh("make rstexamples")
@@ -92,8 +93,8 @@ if __name__ == '__main__':
         if dev:
             try:
                 sh(f"rm -r {source_version}")
-            except:
-                pass
+            except Exception as e:
+                print(f"Error removing development version directory: {e}")
         sh(f"mv json {source_version}")
         sh("git add .")
         sh(f"git commit -m \"Add docs for {source_version}\"")
